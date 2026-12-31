@@ -402,4 +402,37 @@ function set(o){d.classList.toggle('open',o);b.setAttribute('aria-expanded',Stri
 b.addEventListener('click',()=>set(!d.classList.contains('open')));
 document.addEventListener('click',e=>{if(!d.contains(e.target))set(false);});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false);});})();</script>
+<style>
+#newSkinsPopup{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;background:rgba(3,5,8,.72);backdrop-filter:blur(6px);animation:nsFade .3s ease}
+#newSkinsPopup.show{display:flex}
+#newSkinsPopup.out{opacity:0;transition:opacity .35s}
+.ns-card{position:relative;width:min(440px,100%);max-height:100%;overflow:auto;border-radius:18px;background:#0d1117;color:#f4f4f4;text-align:center;border:1px solid rgba(217,173,76,.6);box-shadow:0 0 45px rgba(217,173,76,.28),0 25px 70px rgba(0,0,0,.7);animation:nsUp .5s cubic-bezier(.2,.9,.3,1.25)}
+.ns-art{height:min(300px,42vh);background:#151b24 center top/cover no-repeat;position:relative}
+.ns-art::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,#0d1117)}
+.ns-badge{position:absolute;left:14px;top:14px;padding:5px 12px;border-radius:99px;background:#c8342f;font-size:11px;font-weight:700;letter-spacing:2px}
+.ns-close{position:absolute;right:12px;top:12px;z-index:2;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.55);color:#fff;font-size:20px;cursor:pointer}
+.ns-body{padding:4px 26px 26px}
+.ns-body h2{margin:0 0 8px;font-size:30px;letter-spacing:2px;background:linear-gradient(90deg,#f7e3a1,#d9ad4c,#f7e3a1);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ns-body p{margin:0 0 20px;color:#b8c0cc;font-size:14px}
+.ns-body a{display:block;padding:13px;border-radius:10px;background:linear-gradient(135deg,#f1d384,#c79535);color:#17130a;font-weight:800;letter-spacing:1px;text-decoration:none;transition:transform .2s,filter .2s}
+.ns-body a:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.ns-bar{height:4px;background:#d9ad4c;transform-origin:left;animation:nsBar 10s linear forwards}
+#newSkinsPopup.paused .ns-bar{animation-play-state:paused}
+@keyframes nsFade{from{opacity:0}}
+@keyframes nsUp{from{opacity:0;transform:translateY(30px) scale(.94)}}
+@keyframes nsBar{to{transform:scaleX(0)}}
+</style>
+<div id="newSkinsPopup" role="dialog" aria-modal="true" aria-labelledby="newSkinsTitle"><div class="ns-card"><button type="button" class="ns-close" aria-label="Close">×</button><div class="ns-art"><span class="ns-badge">JUST ARRIVED</span></div><div class="ns-body"><h2 id="newSkinsTitle">NEW SKINS</h2><p>Fresh hero skins have joined the collection.</p><a href="/NewSkins/">EXPLORE NEW SKINS →</a></div><div class="ns-bar"></div></div></div>
+<script>(function(){const p=document.getElementById('newSkinsPopup'),imgs=["https://getdota.one/img/donate/skins6/mirana-moon-fox-detail.jpg", "https://getdota.one/img/donate/skins6/riki-fox-detail.jpg", "https://getdota.one/img/donate/skins6/rubick-knight-owl-detail.jpg", "https://getdota.one/img/donate/skins6/arc-warden-fill-detail.jpg", "https://getdota.one/img/donate/skins6/lion-jester-detail.jpg", "https://getdota.one/img/donate/skins6/axe-titan-detail.jpg", "https://getdota.one/img/donate/skins6/bloodseeker-manhunter-detail.jpg", "https://getdota.one/img/donate/skins6/chen-undead-detail.jpg", "https://getdota.one/img/donate/skins6/crystal-maiden-scarlet-detail.jpg", "https://getdota.one/img/donate/skins6/dark-seer-akama-detail.jpg", "https://getdota.one/img/donate/skins6/lina-diao-chan-detail.jpg", "https://getdota.one/img/donate/skins6/pudge-teddy-detail.jpg", "https://getdota.one/img/donate/skins6/windrunner-pink-detail.jpg", "https://getdota.one/img/donate/skins6/templar-assassin-scifi-detail.jpg", "https://getdota.one/img/donate/skins6/storm-spirit-surfer-detail.jpg", "https://getdota.one/img/donate/skins6/sniper-swat-detail.jpg", "https://getdota.one/img/donate/skins6/sniper-plush-detail.jpg", "https://getdota.one/img/donate/skins6/sand-king-mechaorange-detail.jpg", "https://getdota.one/img/donate/skins6/mirana-butterfly-detail.jpg", "https://getdota.one/img/donate/skins6/ogre-magi-punk-detail.jpg", "https://getdota.one/img/donate/skins6/leshrac-sakura-detail.jpg", "https://getdota.one/img/donate/skins6/legion-commander-mamluk-detail.jpg", "https://getdota.one/img/donate/skins6/gyrocopter-dragon-detail.jpg", "https://getdota.one/img/donate/skins6/dragon-knight-silver-detail.jpg", "https://getdota.one/img/donate/skins6/broodmother-mechablue-detail.jpg", "https://getdota.one/img/donate/skins6/abaddon-deathknight-detail.jpg", "https://getdota.one/img/donate/skins6/ember-spirit-divine-detail.jpg", "https://getdota.one/img/donate/skins6/earth-spirit-jade-detail.jpg", "https://getdota.one/img/donate/skins6/earth-spirit-gaucho-detail.jpg", "https://getdota.one/img/donate/skins6/batrider-spartan-griffin-detail.jpg", "https://getdota.one/img/donate/skins6/storm-spirit-raiden-detail.jpg", "https://getdota.one/img/donate/skins6/lifestealer-rubra-caligo-detail.jpg"];
+p.querySelector('.ns-art').style.backgroundImage='url('+JSON.stringify(imgs[Math.floor(Math.random()*imgs.length)])+')';
+function close(){p.classList.add('out');setTimeout(()=>p.remove(),350);}
+p.querySelector('.ns-close').onclick=close;
+p.addEventListener('click',e=>{if(e.target===p)close();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+const start=Date.now();(function wait(){const l=document.getElementById('rgc-home-loader');if(l&&!l.classList.contains('is-done')&&Date.now()-start<15000){setTimeout(wait,100);return;}setTimeout(()=>p.classList.add('show'),500);})();
+const card=p.querySelector('.ns-card');
+card.addEventListener('mouseenter',()=>p.classList.add('paused'));
+card.addEventListener('mouseleave',()=>p.classList.remove('paused'));
+p.querySelector('.ns-bar').addEventListener('animationend',close);
+})();</script>
 </body></html>
