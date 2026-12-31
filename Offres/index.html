@@ -201,6 +201,17 @@
   letter-spacing:.08em!important;line-height:normal!important;
 }
 </style>
+<style>
+.nav-drop{position:relative}
+.nav-drop-btn{background:none;border:0;padding:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}
+.nav-drop-btn.active{color:var(--gold2)}
+.nav-drop-menu{display:none;position:absolute;top:100%;left:-14px;min-width:160px;padding:6px 14px;background:#0b0e12;border:1px solid rgba(217,173,76,.35);flex-direction:column;z-index:60}
+.nav-drop-menu a{display:block;padding:9px 0;white-space:nowrap}
+.nav-links .nav-drop-menu a::after{display:none}
+.nav-drop.open .nav-drop-menu{display:flex}
+@media(hover:hover) and (min-width:801px){.nav-drop:hover .nav-drop-menu{display:flex}}
+@media(max-width:800px){.nav-drop-menu{position:static;border:0;border-left:1px solid rgba(217,173,76,.35);margin-top:8px}}
+</style>
 </head>
 <body>
 <div class="community">
@@ -247,15 +258,9 @@
       Rank
      </a><a href="/RGDs/">RGDs</a>
 
-<a   href="/Strength/">
-      Strength
-     </a>
-<a   href="/Agility/">
-      Agility
-     </a>
-<a   href="/Intelligence/">
-      Intelligence
-     </a>
+<div class="nav-drop"><button type="button" class="nav-drop-btn" aria-expanded="false">Skins ▾</button><div class="nav-drop-menu"><a href="/NewSkins/">New Skins</a><a href="/Strength/">Strength</a><a href="/Agility/">Agility</a><a href="/Intelligence/">Intelligence</a></div></div>
+
+
 <a   href="/Courier/">
       Courier
      </a>
@@ -638,5 +643,10 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 
+<script>(function(){const d=document.querySelector('.nav-drop');if(!d)return;const b=d.querySelector('button');
+function set(o){d.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o));}
+b.addEventListener('click',()=>set(!d.classList.contains('open')));
+document.addEventListener('click',e=>{if(!d.contains(e.target))set(false);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false);});})();</script>
 </body>
 </html>
